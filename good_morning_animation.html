@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Morning Animation</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: #fff;
+      background: linear-gradient(180deg, #172554 0%, #7c3aed 48%, #fb923c 100%);
+    }
+    .scene {
+      position: relative;
+      width: min(900px, 94vw);
+      height: min(600px, 88vh);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      isolation: isolate;
+    }
+    .sun {
+      position: absolute;
+      z-index: -1;
+      width: 190px;
+      height: 190px;
+      left: 50%;
+      top: 52%;
+      border-radius: 50%;
+      background: #ffdf6c;
+      box-shadow: 0 0 35px #ffcf55, 0 0 90px #ff9d43;
+      transform: translate(-50%, 40px);
+      animation: sunrise 3s ease-out forwards, glow 3s ease-in-out 3s infinite alternate;
+    }
+    .horizon {
+      position: absolute;
+      z-index: -1;
+      bottom: 0;
+      left: -10%;
+      width: 120%;
+      height: 25%;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(#166534, #064e3b);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
+      letter-spacing: 3px;
+      text-shadow: 0 5px 20px #47216c;
+      animation: popIn 1.4s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    p {
+      margin: 16px 0 0;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      letter-spacing: 2px;
+      animation: fadeIn 2s 0.7s both;
+    }
+    .bird {
+      position: absolute;
+      font-size: 2rem;
+      animation: fly 8s linear infinite;
+    }
+    .bird.one { top: 20%; left: -10%; }
+    .bird.two { top: 32%; left: -25%; animation-delay: 2.5s; font-size: 1.5rem; }
+    .sparkle {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: twinkle 2s ease-in-out infinite alternate;
+    }
+    .s1 { top: 17%; left: 20%; }
+    .s2 { top: 28%; right: 18%; animation-delay: .8s; }
+    .s3 { bottom: 30%; right: 27%; animation-delay: 1.3s; }
+    @keyframes sunrise {
+      from { top: 72%; opacity: .3; }
+      to { top: 30%; opacity: 1; }
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 35px #ffcf55, 0 0 70px #ff9d43; }
+      to { box-shadow: 0 0 55px #fff0a8, 0 0 120px #ff9d43; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(35px) scale(.8); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fly {
+      from { transform: translateX(0) translateY(0); }
+      to { transform: translateX(120vw) translateY(-35px); }
+    }
+    @keyframes twinkle {
+      from { opacity: .3; transform: scale(.7) rotate(0); }
+      to { opacity: 1; transform: scale(1.25) rotate(20deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="bird one" aria-hidden="true">🕊️</div>
+    <div class="bird two" aria-hidden="true">🕊️</div>
+    <div class="sparkle s1" aria-hidden="true">✨</div>
+    <div class="sparkle s2" aria-hidden="true">✨</div>
+    <div class="sparkle s3" aria-hidden="true">⭐</div>
+    <section>
+      <h1>Good Morning!</h1>
+      <p>May your day be filled with sunshine and smiles ☀️</p>
+    </section>
+  </main>
+</body>
+</html>
